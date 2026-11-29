@@ -1,0 +1,7 @@
+// In Foundry itself this file contains re-exports of these other modules.
+// Therefore it has a runtime effect and uses `.mjs` instead of `.d.mts`.
+// While `.mts` could work, to avoid `import-x/no-unresolved` from erroring `.mjs` is used.
+
+export { default as CompendiumArt } from "./compendium-art.mjs";
+export { default as ImageHelper } from "./image-helper.mjs";
+export { default as VideoHelper } from "./video-helper.mjs";
