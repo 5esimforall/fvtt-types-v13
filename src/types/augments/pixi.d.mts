@@ -917,10 +917,10 @@ declare global {
       NORMAL: 0 & UPDATE_PRIORITY;
 
       /** Low priority used for {@linkcode PIXI.Application} rendering. */
-      LOW: 25 & UPDATE_PRIORITY;
+      LOW: -25 & UPDATE_PRIORITY;
 
       /** Lowest priority used for {@linkcode PIXI.BasePrepare} utility. */
-      UTILITY: 50 & UPDATE_PRIORITY;
+      UTILITY: -50 & UPDATE_PRIORITY;
 
       /** @remarks Foundry addition, defined as `HIGH - 2` */
       OBJECTS: 23 & UPDATE_PRIORITY;

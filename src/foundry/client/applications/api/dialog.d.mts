@@ -25,7 +25,7 @@ declare module "#configuration" {
 }
 
 type DeepInexactPartial<T> = T extends object
-  ? T extends AnyArray | AnyFunction | AnyConstructor
+  ? T extends AnyArray | AnyFunction | AnyConstructor | Node
     ? T
     : {
         [K in keyof T]?: DeepInexactPartial<T[K]> | undefined;

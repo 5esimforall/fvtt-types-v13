@@ -39,7 +39,7 @@ declare class Sidebar<
   /**
    * The currently popped-out sidebar tabs.
    */
-  popouts: Record<string, foundry.applications.sidebar.Sidebar>;
+  popouts: Record<string, foundry.applications.sidebar.AbstractSidebarTab.Any>;
 
   protected override _configureRenderOptions(options: DeepPartial<RenderOptions>): void;
 

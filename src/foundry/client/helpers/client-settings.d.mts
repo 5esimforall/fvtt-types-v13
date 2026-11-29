@@ -297,8 +297,8 @@ declare namespace ClientSettings {
     /** The JS Type that the Setting is storing */
     type?: RuntimeType;
 
-    /** For string Types, defines the allowable values */
-    choices?: CreateData extends string
+    /** For string or number Types, defines the allowable values */
+    choices?: CreateData extends string | number
       ? {
           readonly [K in CreateData]?: string;
         }

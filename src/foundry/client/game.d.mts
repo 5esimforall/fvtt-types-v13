@@ -270,9 +270,9 @@ declare class InternalGame<RunEvents extends InitializationHook> {
 
   /**
    * Client keybindings which are used to configure application behavior
-   * @remarks Initialized just before the `"ready"` hook event.
+   * @remarks Initialized in the `Game` constructor; keybindings must be registered before the `"init"` hook finishes.
    */
-  readonly keybindings: SimpleInitializedOn<foundry.helpers.interaction.ClientKeybindings, "ready", RunEvents>;
+  readonly keybindings: foundry.helpers.interaction.ClientKeybindings;
 
   /**
    * The Mouse Manager

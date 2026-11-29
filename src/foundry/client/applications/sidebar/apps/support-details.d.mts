@@ -20,6 +20,13 @@ declare class SupportDetails<
 > extends HandlebarsApplicationMixin(ApplicationV2)<RenderContext, Configuration, RenderOptions> {
   // Fake override.
   static override DEFAULT_OPTIONS: SupportDetails.DefaultOptions;
+
+  /**
+   * Get a WebGL renderer information string.
+   * @param gl - The rendering context
+   * @returns The unmasked renderer string
+   */
+  static getWebGLRendererInfo(gl: WebGLRenderingContext | WebGL2RenderingContext): string | null;
 }
 
 declare namespace SupportDetails {

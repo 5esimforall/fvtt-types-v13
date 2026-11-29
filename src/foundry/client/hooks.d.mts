@@ -309,7 +309,7 @@ export interface AllHooks extends DynamicHooks {
    * @remarks This is called by {@linkcode Hooks.callAll}.
    * @see {@linkcode Hooks.onError}
    */
-  error: (...[location, err, data]: ValueOf<Hooks.ErrorCallbackParameters>) => void;
+  error: (location: string, err: Error, data: Record<string, unknown>) => void;
 
   /* Game */
 
@@ -1342,7 +1342,7 @@ declare global {
 
     type GetApplicationV2ContextOptions<Application extends ApplicationV2.Any = ApplicationV2.Any> = (
       application: Application,
-      controls: ContextMenu.Entry<JQuery | HTMLElement>[],
+      controls: ContextMenu.Entry<HTMLElement>[],
     ) => void;
 
     /**
@@ -1688,6 +1688,7 @@ declare global {
     ) => boolean | void;
 
     interface ErrorCallbackParameters {
+      "Hooks.#call": [location: "Hooks.#call", err: Error, data: { hook: string; fn: (...args: any[]) => unknown }];
       "Canvas#draw": [location: "Canvas#draw", err: Error, data: { layer: layers.CanvasLayer }];
       "Application#render": [location: "Application#render", err: Error, data: Application.RenderOptions];
       "Localization#_loadTranslationFile": [

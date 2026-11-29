@@ -493,7 +493,7 @@ export type UnionToIntersection<U> = (U extends unknown ? (arg: U) => void : nev
 export type DeepPartial<T extends object> = _DeepPartial<T>;
 
 type _DeepPartial<T> = T extends object
-  ? T extends AnyArray | AnyFunction | AnyConstructor
+  ? T extends AnyArray | AnyFunction | AnyConstructor | Node
     ? T
     : {
         [K in keyof T]?: _DeepPartial<T[K]>;

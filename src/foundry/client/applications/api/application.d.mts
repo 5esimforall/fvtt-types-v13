@@ -894,15 +894,15 @@ declare class ApplicationV2<
   /**
    * Actions performed before the Application is re-positioned.
    * Pre-position steps are not awaited because setPosition is synchronous.
-   * @param options - Provided render options
+   * @param position - The requested application position
    */
-  protected _prePosition(options: DeepPartial<RenderOptions>): void;
+  protected _prePosition(position: ApplicationV2.Position): void;
 
   /**
    * Actions performed after the Application is re-positioned.
-   * @param options - Provided render options
+   * @param position - The requested application position
    */
-  protected _onPosition(options: DeepPartial<RenderOptions>): void;
+  protected _onPosition(position: ApplicationV2.Position): void;
 
   /**
    * Attach event listeners to the Application frame.
